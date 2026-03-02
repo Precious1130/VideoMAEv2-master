@@ -1,0 +1,22 @@
+python run_mae_pretraining.py ^
+  --data_root "data" ^
+  --data_path "videodata/pretrain.csv" ^
+  --mask_type tube --mask_ratio 0.9 ^
+  --decoder_mask_type run_cell --decoder_mask_ratio 0.5 ^
+  --model pretrain_videomae_base_patch16_224 ^
+  --decoder_depth 4 ^
+  --batch_size 4 ^
+  --with_checkpoint ^
+  --num_frames 32 ^
+  --sampling_rate 4 ^
+  --num_sample 1 ^
+  --num_workers 4 ^
+  --opt adamw ^
+  --lr 1e-3 ^
+  --clip_grad 0.02 ^
+  --opt_betas 0.9 0.95 ^
+  --warmup_epochs 5 ^
+  --epochs 50 ^
+  --save_ckpt_freq 5 ^
+  --log_dir "log" ^
+  --output_dir "out"
